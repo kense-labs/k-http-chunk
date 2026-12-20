@@ -1,6 +1,6 @@
 # k-http-chunk
 
-K0433 · 分块传输编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0433 · 分块传输编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 9112 HTTP/1.1 分块传输编码解码：支持块扩展、尾随头部、精确消费边界（不污染管线后续请求）与最大正文预算。
 
@@ -11,7 +11,7 @@ RFC 9112 HTTP/1.1 分块传输编码解码：支持块扩展、尾随头部、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_chunk;`：
 
 ```sh
-k add kense-labs/k-http-chunk --version "^0.1.0"
+k add kense-labs/k-http-chunk --version "^0.1.1"
 k lock
 k audit
 ```
