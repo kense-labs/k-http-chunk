@@ -22,5 +22,21 @@ fn main() {
     var empty = str("x");
     let r0 = http_chunk::decode_chunk("0\r\n\r\n", 0, empty);
     assert(r0.ok && r0.body_len == 0 && empty.len == 0);
+    // diagnostic coverage
+    assert(http_chunk::chunk_diagnostic(0) == "ok");
+    assert(http_chunk::chunk_diagnostic(1) == "truncated_chunk_stream");
+    assert(http_chunk::chunk_diagnostic(2) == "invalid_chunk_size_or_crlf");
+    assert(http_chunk::chunk_diagnostic(3) == "body_limit_exceeded");
+    assert(http_chunk::chunk_diagnostic(99) == "unknown_chunk_error");
+    assert(http_chunk::chunk_diagnostic(-1) == "unknown_chunk_error");
+    // edge coverage
+    let e4 = http_chunk::decode_chunk("0\r\n\r\n", -1, keep);
+    assert(!e4.ok && e4.rc == 3);
+    let e5 = http_chunk::decode_chunk("5", 64, keep);
+    assert(!e5.ok && e5.rc == 1);
+    let e6 = http_chunk::decode_chunk("0\r\nX-Tr: 1", 64, keep);
+    assert(!e6.ok && e6.rc == 1);
+    let e7 = http_chunk::decode_chunk("2\r\nabXX", 64, keep);
+    assert(!e7.ok && e7.rc == 2);
     print("E2E OK");
 }
