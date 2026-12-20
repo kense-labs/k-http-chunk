@@ -1,6 +1,6 @@
 package {
     name = "http_chunk"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0433 K 分块传输编码 (网络服务 / HTTP 核心)"

@@ -1,6 +1,6 @@
 namespace http_chunk;
 import std;
-import .internal.core;
+import .internal.http_chunk_core;
 
 struct ChunkResult {
     ok:       bool = false,
@@ -27,11 +27,11 @@ fn decode_chunk(wire: const u8[:], max_body: i64, body_out: u8[>..]&) -> ChunkRe
     var chunks: i64     = 0;
 
     loop {
-        let line_end = core::find_crlf(wire, pos);
+        let line_end = http_chunk_core::find_crlf(wire, pos);
         if line_end < 0 {
             return ChunkResult { ok: false, rc: 1, .. };
         }
-        let sz = core::parse_chunk_size(wire[pos..line_end]);
+        let sz = http_chunk_core::parse_chunk_size(wire[pos..line_end]);
         if sz < 0 {
             return ChunkResult { ok: false, rc: 2, .. };
         }
@@ -39,7 +39,7 @@ fn decode_chunk(wire: const u8[:], max_body: i64, body_out: u8[>..]&) -> ChunkRe
         if sz == 0 {
             // consume optional trailer lines until blank CRLF
             loop {
-                let tend = core::find_crlf(wire, pos);
+                let tend = http_chunk_core::find_crlf(wire, pos);
                 if tend < 0 {
                     return ChunkResult { ok: false, rc: 1, .. };
                 }
