@@ -10,7 +10,7 @@ struct ChunkResult {
     chunks:   i64  = 0,
 }
 
-fn chunk_diagnostic(rc: i64) -> const u8[:] {
+inline fn chunk_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_chunk_stream"; }
     if rc == 2 { return "invalid_chunk_size_or_crlf"; }
@@ -31,7 +31,7 @@ fn decode_chunk(wire: const u8[:], max_body: i64, body_out: u8[>..]&) -> ChunkRe
         if line_end < 0 {
             return ChunkResult { ok: false, rc: 1, .. };
         }
-        let sz = http_chunk_core::parse_chunk_size(wire[pos..line_end]);
+        let sz = http_chunk_core::parse_chunk_size(http_chunk_core::_k_sub(wire[..], pos, line_end));
         if sz < 0 {
             return ChunkResult { ok: false, rc: 2, .. };
         }
@@ -59,10 +59,10 @@ fn decode_chunk(wire: const u8[:], max_body: i64, body_out: u8[>..]&) -> ChunkRe
         if pos + sz + 2 > wire.len {
             return ChunkResult { ok: false, rc: 1, .. };
         }
-        if wire[pos + sz] != 13 || wire[pos + sz + 1] != 10 {
+        if http_chunk_core::_k_at(wire[..], pos + sz) != 13 || http_chunk_core::_k_at(wire[..], pos + sz + 1) != 10 {
             return ChunkResult { ok: false, rc: 2, .. };
         }
-        tmp.append(wire[pos..pos + sz]);
+        tmp.append(http_chunk_core::_k_sub(wire[..], pos, pos + sz));
         pos += sz + 2;
         chunks += 1;
     }
